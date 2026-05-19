@@ -1,0 +1,3673 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Andes IA</title>
+    <meta
+      name="description"
+      content="Automatizamos prospección, ventas y procesos con IA. Webs, dashboards y flujos n8n para empresas en Ecuador. Agenda una demo gratuita de 20 minutos."
+    />
+    <meta
+      name="keywords"
+      content="automatización con IA Ecuador, agencia inteligencia artificial Quito, automatizaciones n8n, prospección automatizada, auditoría Meta Ads Ecuador, desarrollo web Ecuador"
+    />
+    <meta
+      property="og:title"
+      content="Andes IA · Automatiza. Optimiza. Crece."
+    />
+    <meta
+      property="og:description"
+      content="IA y automatización para empresas en Ecuador. Resultados medibles en 30 días."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_EC" />
+    <meta name="theme-color" content="#0A0A0A" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Andes IA",
+        "description": "Agencia de inteligencia artificial y automatización para empresas en Ecuador",
+        "url": "https://andesia.ec",
+        "logo": "https://andesia.ec/logo.png",
+        "areaServed": "EC",
+        "slogan": "Automatiza. Optimiza. Crece."
+      }
+    </script>
+
+    <style>
+      :root {
+        --bg: #0a0a0a;
+        --bg-elevated: #111111;
+        --bg-card: #141414;
+        --bg-card-hover: #1a1a1a;
+        --border: rgba(255, 255, 255, 0.08);
+        --border-hover: rgba(74, 222, 128, 0.3);
+        --text: #ffffff;
+        --text-muted: #a1a1aa;
+        --text-subtle: #71717a;
+        --accent: #4ade80;
+        --accent-bright: #22c55e;
+        --accent-dim: rgba(74, 222, 128, 0.1);
+        --accent-glow: rgba(74, 222, 128, 0.25);
+        --display: "Instrument Serif", serif;
+        --sans: "Manrope", system-ui, sans-serif;
+        --mono: "JetBrains Mono", monospace;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+        overflow-x: hidden;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        font-weight: 400;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+        width: 100%;
+        min-width: 320px;
+      }
+      img,
+      svg,
+      video {
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      ::selection {
+        background: var(--accent);
+        color: var(--bg);
+      }
+
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #222;
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--accent);
+      }
+
+      .display {
+        font-family: var(--display);
+        font-weight: 400;
+        letter-spacing: -0.02em;
+      }
+      .mono {
+        font-family: var(--mono);
+        font-weight: 500;
+        letter-spacing: 0;
+      }
+      .eyebrow {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        color: var(--accent);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .eyebrow::before {
+        content: "";
+        width: 24px;
+        height: 1px;
+        background: var(--accent);
+      }
+
+      .container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      @media (min-width: 640px) {
+        .container {
+          padding: 0 32px;
+        }
+      }
+      @media (min-width: 1024px) {
+        .container {
+          padding: 0 48px;
+        }
+      }
+
+      .nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        background: rgba(10, 10, 10, 0.7);
+        backdrop-filter: blur(20px) saturate(180%);
+        -webkit-backdrop-filter: blur(20px) saturate(180%);
+        border-bottom: 1px solid var(--border);
+        transition: all 0.3s ease;
+      }
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 0;
+        gap: 12px;
+      }
+      @media (min-width: 640px) {
+        .nav-inner {
+          padding: 18px 0;
+        }
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--sans);
+        font-weight: 700;
+        font-size: 17px;
+        letter-spacing: -0.02em;
+        text-decoration: none;
+        color: var(--text);
+        flex-shrink: 0;
+      }
+      @media (min-width: 640px) {
+        .logo {
+          font-size: 18px;
+        }
+      }
+      .logo-mark {
+        width: 30px;
+        height: 30px;
+        background: linear-gradient(
+          135deg,
+          var(--accent),
+          var(--accent-bright)
+        );
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        box-shadow: 0 0 24px var(--accent-glow);
+        flex-shrink: 0;
+      }
+      @media (min-width: 640px) {
+        .logo-mark {
+          width: 32px;
+          height: 32px;
+        }
+      }
+      .logo-mark::after {
+        content: "";
+        position: absolute;
+        inset: 2px;
+        background: var(--bg);
+        border-radius: 6px;
+      }
+      .logo-mark svg {
+        position: relative;
+        z-index: 1;
+      }
+      .logo span {
+        color: var(--accent);
+      }
+
+      .nav-links {
+        display: none;
+        gap: 32px;
+        align-items: center;
+      }
+      @media (min-width: 900px) {
+        .nav-links {
+          display: flex;
+        }
+      }
+      .nav-links a {
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--text);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 22px;
+        border-radius: 100px;
+        font-family: var(--sans);
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        border: none;
+        transition: all 0.25s ease;
+        white-space: nowrap;
+      }
+      .btn-primary {
+        background: var(--accent);
+        color: var(--bg);
+        box-shadow: 0 0 0 0 var(--accent-glow);
+      }
+      .btn-primary:hover {
+        background: var(--accent-bright);
+        box-shadow: 0 0 32px var(--accent-glow);
+        transform: translateY(-1px);
+      }
+      .btn-primary .arrow {
+        transition: transform 0.25s ease;
+      }
+      .btn-primary:hover .arrow {
+        transform: translateX(4px);
+      }
+
+      .btn-ghost {
+        background: transparent;
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+      .btn-ghost:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .btn-large {
+        padding: 16px 28px;
+        font-size: 15px;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+      @media (min-width: 900px) {
+        .nav-cta {
+          display: inline-flex;
+        }
+      }
+
+      .mobile-menu-toggle {
+        display: flex;
+        background: none;
+        border: none;
+        cursor: pointer;
+        width: 40px;
+        height: 40px;
+        align-items: center;
+        justify-content: center;
+        color: var(--text);
+      }
+      @media (min-width: 900px) {
+        .mobile-menu-toggle {
+          display: none;
+        }
+      }
+
+      .hero {
+        position: relative;
+        padding: 110px 0 70px;
+        overflow: hidden;
+        min-height: calc(100vh - 60px);
+        display: flex;
+        align-items: center;
+      }
+      @media (min-width: 640px) {
+        .hero {
+          padding: 130px 0 90px;
+        }
+      }
+      @media (min-width: 1024px) {
+        .hero {
+          padding: 180px 0 120px;
+          min-height: 100vh;
+        }
+      }
+
+      .blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(60px);
+        pointer-events: none;
+        z-index: 0;
+      }
+      .blob-1 {
+        width: 280px;
+        height: 280px;
+        background: var(--accent);
+        opacity: 0.12;
+        top: -100px;
+        left: -80px;
+        animation: blob-float 20s ease-in-out infinite;
+      }
+      .blob-2 {
+        width: 240px;
+        height: 240px;
+        background: var(--accent-bright);
+        opacity: 0.08;
+        bottom: -60px;
+        right: -60px;
+        animation: blob-float 25s ease-in-out infinite reverse;
+      }
+      @media (min-width: 768px) {
+        .blob {
+          filter: blur(80px);
+        }
+        .blob-1 {
+          width: 500px;
+          height: 500px;
+          opacity: 0.15;
+          top: -200px;
+          left: -150px;
+        }
+        .blob-2 {
+          width: 400px;
+          height: 400px;
+          opacity: 0.1;
+          bottom: -100px;
+          right: -100px;
+        }
+      }
+      @keyframes blob-float {
+        0%,
+        100% {
+          transform: translate(0, 0) scale(1);
+        }
+        33% {
+          transform: translate(30px, -30px) scale(1.05);
+        }
+        66% {
+          transform: translate(-20px, 20px) scale(0.95);
+        }
+      }
+
+      .grid-bg {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 1px
+          );
+        background-size: 40px 40px;
+        mask-image: radial-gradient(
+          ellipse at center,
+          black 30%,
+          transparent 80%
+        );
+        -webkit-mask-image: radial-gradient(
+          ellipse at center,
+          black 30%,
+          transparent 80%
+        );
+        pointer-events: none;
+        z-index: 1;
+      }
+      @media (min-width: 768px) {
+        .grid-bg {
+          background-size: 60px 60px;
+        }
+      }
+
+      .hero-grid {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 40px;
+        align-items: center;
+      }
+      @media (min-width: 768px) {
+        .hero-grid {
+          gap: 60px;
+        }
+      }
+      @media (min-width: 1024px) {
+        .hero-grid {
+          grid-template-columns: 1.1fr 0.9fr;
+          gap: 80px;
+        }
+      }
+
+      .hero-content {
+        max-width: 640px;
+        width: 100%;
+      }
+
+      .hero h1 {
+        font-family: var(--display);
+        font-size: clamp(36px, 9vw, 84px);
+        line-height: 1;
+        letter-spacing: -0.025em;
+        margin: 20px 0 22px;
+        font-weight: 400;
+        word-wrap: break-word;
+      }
+      @media (min-width: 640px) {
+        .hero h1 {
+          font-size: clamp(44px, 7vw, 84px);
+          line-height: 0.98;
+          margin: 24px 0 28px;
+        }
+      }
+      .hero h1 .accent-word {
+        color: var(--accent);
+        font-style: italic;
+      }
+      .hero h1 .strike-word {
+        position: relative;
+        display: inline-block;
+        color: var(--text-subtle);
+      }
+      .hero h1 .strike-word::after {
+        content: "";
+        position: absolute;
+        top: 52%;
+        left: -2%;
+        width: 104%;
+        height: 3px;
+        background: var(--accent);
+        transform: rotate(-2deg);
+      }
+
+      .hero-sub {
+        font-size: clamp(15px, 1.5vw, 19px);
+        color: var(--text-muted);
+        margin-bottom: 28px;
+        max-width: 540px;
+        line-height: 1.6;
+      }
+      @media (min-width: 640px) {
+        .hero-sub {
+          margin-bottom: 36px;
+        }
+      }
+
+      .hero-ctas {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 28px;
+      }
+      @media (min-width: 640px) {
+        .hero-ctas {
+          gap: 12px;
+          margin-bottom: 32px;
+        }
+      }
+      @media (max-width: 479px) {
+        .hero-ctas .btn {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+
+      .hero-trust {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 12px;
+        color: var(--text-subtle);
+        line-height: 1.5;
+      }
+      @media (min-width: 640px) {
+        .hero-trust {
+          gap: 16px;
+          font-size: 13px;
+        }
+      }
+      .dot-live {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 12px var(--accent);
+        animation: pulse 2s ease-in-out infinite;
+        flex-shrink: 0;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.5;
+          transform: scale(0.85);
+        }
+      }
+
+      .terminal {
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow:
+          0 20px 40px rgba(0, 0, 0, 0.5),
+          0 0 0 1px var(--border),
+          0 0 40px rgba(74, 222, 128, 0.06);
+        position: relative;
+        width: 100%;
+      }
+      @media (min-width: 640px) {
+        .terminal {
+          border-radius: 16px;
+        }
+      }
+      .terminal-header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 16px;
+        background: rgba(255, 255, 255, 0.02);
+        border-bottom: 1px solid var(--border);
+      }
+      @media (min-width: 640px) {
+        .terminal-header {
+          padding: 14px 18px;
+        }
+      }
+      .terminal-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+      @media (min-width: 640px) {
+        .terminal-dot {
+          width: 12px;
+          height: 12px;
+        }
+      }
+      .terminal-dot:nth-child(1) {
+        background: #ff5f57;
+      }
+      .terminal-dot:nth-child(2) {
+        background: #febc2e;
+      }
+      .terminal-dot:nth-child(3) {
+        background: #28c840;
+      }
+      .terminal-title {
+        margin-left: auto;
+        font-family: var(--mono);
+        font-size: 10px;
+        color: var(--text-subtle);
+        letter-spacing: 0.05em;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        max-width: 60%;
+      }
+      @media (min-width: 640px) {
+        .terminal-title {
+          font-size: 11px;
+          max-width: none;
+        }
+      }
+      .terminal-body {
+        padding: 18px 16px;
+        font-family: var(--mono);
+        font-size: 11.5px;
+        line-height: 1.7;
+        min-height: 320px;
+        position: relative;
+        overflow-x: auto;
+      }
+      @media (min-width: 640px) {
+        .terminal-body {
+          padding: 24px 22px;
+          font-size: 13px;
+          min-height: 380px;
+        }
+      }
+      .terminal-line {
+        display: block;
+        min-height: 1.7em;
+      }
+      .terminal-line .prompt {
+        color: var(--accent);
+        margin-right: 8px;
+      }
+      .terminal-line .comment {
+        color: var(--text-subtle);
+      }
+      .terminal-line .key {
+        color: #60a5fa;
+      }
+      .terminal-line .string {
+        color: #fbbf24;
+      }
+      .terminal-line .ok {
+        color: var(--accent);
+      }
+      .cursor-blink {
+        display: inline-block;
+        width: 8px;
+        height: 14px;
+        background: var(--accent);
+        vertical-align: middle;
+        animation: blink 1s step-end infinite;
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+
+      .marquee-section {
+        padding: 40px 0;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        background: var(--bg-elevated);
+      }
+      @media (min-width: 768px) {
+        .marquee-section {
+          padding: 60px 0;
+        }
+      }
+      .marquee-label {
+        text-align: center;
+        margin-bottom: 24px;
+        font-family: var(--mono);
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-subtle);
+        padding: 0 20px;
+      }
+      @media (min-width: 640px) {
+        .marquee-label {
+          font-size: 11px;
+          margin-bottom: 32px;
+        }
+      }
+      .marquee {
+        overflow: hidden;
+        mask-image: linear-gradient(
+          90deg,
+          transparent,
+          black 10%,
+          black 90%,
+          transparent
+        );
+        -webkit-mask-image: linear-gradient(
+          90deg,
+          transparent,
+          black 10%,
+          black 90%,
+          transparent
+        );
+      }
+      .marquee-track {
+        display: flex;
+        gap: 40px;
+        width: max-content;
+        animation: marquee 35s linear infinite;
+      }
+      @media (min-width: 768px) {
+        .marquee-track {
+          gap: 60px;
+        }
+      }
+      @keyframes marquee {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+      .marquee-item {
+        font-family: var(--display);
+        font-size: 22px;
+        color: var(--text-muted);
+        white-space: nowrap;
+        font-style: italic;
+        opacity: 0.6;
+      }
+      @media (min-width: 640px) {
+        .marquee-item {
+          font-size: 28px;
+        }
+      }
+
+      section {
+        position: relative;
+      }
+      .section {
+        padding: 70px 0;
+      }
+      @media (min-width: 640px) {
+        .section {
+          padding: 90px 0;
+        }
+      }
+      @media (min-width: 1024px) {
+        .section {
+          padding: 140px 0;
+        }
+      }
+
+      .section-header {
+        max-width: 760px;
+        margin: 0 auto 50px;
+        text-align: center;
+      }
+      @media (min-width: 768px) {
+        .section-header {
+          margin: 0 auto 70px;
+        }
+      }
+      .section-header.left {
+        margin-left: 0;
+        text-align: left;
+      }
+
+      .section-title {
+        font-family: var(--display);
+        font-size: clamp(30px, 6vw, 60px);
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        margin: 16px 0 18px;
+        font-weight: 400;
+      }
+      @media (min-width: 768px) {
+        .section-title {
+          line-height: 1.02;
+          margin: 18px 0 20px;
+        }
+      }
+      .section-title em {
+        color: var(--accent);
+        font-style: italic;
+      }
+
+      .section-sub {
+        font-size: clamp(15px, 1.4vw, 18px);
+        color: var(--text-muted);
+        max-width: 600px;
+        margin: 0 auto;
+        line-height: 1.6;
+      }
+      .section-header.left .section-sub {
+        margin: 0;
+      }
+
+      .problems-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      @media (min-width: 768px) {
+        .problems-grid {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 20px;
+        }
+      }
+
+      .problem-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 28px 24px;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s ease;
+      }
+      @media (min-width: 768px) {
+        .problem-card {
+          padding: 36px 32px;
+          border-radius: 20px;
+        }
+      }
+      .problem-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--accent),
+          transparent
+        );
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .problem-card:hover {
+        border-color: var(--border-hover);
+        transform: translateY(-4px);
+      }
+      .problem-card:hover::before {
+        opacity: 1;
+      }
+
+      .problem-icon {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--text-subtle);
+        margin-bottom: 18px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .problem-x {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        background: rgba(239, 68, 68, 0.1);
+        color: #ef4444;
+        border-radius: 8px;
+        font-size: 14px;
+      }
+      @media (min-width: 640px) {
+        .problem-x {
+          width: 32px;
+          height: 32px;
+          font-size: 16px;
+        }
+      }
+      .problem-card h3 {
+        font-family: var(--sans);
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        margin-bottom: 12px;
+        line-height: 1.3;
+      }
+      @media (min-width: 640px) {
+        .problem-card h3 {
+          font-size: 22px;
+          margin-bottom: 14px;
+        }
+      }
+      .problem-card p {
+        color: var(--text-muted);
+        font-size: 14.5px;
+        line-height: 1.6;
+        margin-bottom: 20px;
+      }
+      @media (min-width: 640px) {
+        .problem-card p {
+          font-size: 15px;
+          margin-bottom: 22px;
+        }
+      }
+      .problem-fix {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding-top: 18px;
+        border-top: 1px solid var(--border);
+        color: var(--accent);
+        font-weight: 600;
+        font-size: 14px;
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      @media (min-width: 540px) {
+        .services-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 16px;
+        }
+      }
+      @media (min-width: 1024px) {
+        .services-grid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+
+      .service-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 24px 22px;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        min-height: 260px;
+        display: flex;
+        flex-direction: column;
+      }
+      @media (min-width: 768px) {
+        .service-card {
+          padding: 28px 24px;
+          min-height: 280px;
+          border-radius: 18px;
+        }
+      }
+      .service-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at var(--mx, 50%) var(--my, 0%),
+          var(--accent-dim),
+          transparent 60%
+        );
+        opacity: 0;
+        transition: opacity 0.3s;
+        pointer-events: none;
+      }
+      .service-card:hover {
+        border-color: var(--border-hover);
+        transform: translateY(-2px);
+      }
+      .service-card:hover::after {
+        opacity: 1;
+      }
+
+      .service-icon {
+        width: 40px;
+        height: 40px;
+        background: var(--accent-dim);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 18px;
+        color: var(--accent);
+      }
+      @media (min-width: 640px) {
+        .service-icon {
+          width: 44px;
+          height: 44px;
+          border-radius: 12px;
+          margin-bottom: 22px;
+        }
+      }
+      .service-card h3 {
+        font-family: var(--sans);
+        font-size: 17px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        margin-bottom: 8px;
+      }
+      @media (min-width: 640px) {
+        .service-card h3 {
+          font-size: 18px;
+          margin-bottom: 10px;
+        }
+      }
+      .service-card p {
+        color: var(--text-muted);
+        font-size: 13.5px;
+        line-height: 1.55;
+        flex: 1;
+        margin-bottom: 18px;
+      }
+      @media (min-width: 640px) {
+        .service-card p {
+          font-size: 14px;
+          margin-bottom: 20px;
+        }
+      }
+      .service-price {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--accent);
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .service-price .arrow-mini {
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--accent-dim);
+        border-radius: 50%;
+        transition: transform 0.2s;
+      }
+      .service-card:hover .arrow-mini {
+        transform: translate(4px, -4px);
+      }
+
+      .timeline {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 32px;
+        position: relative;
+      }
+      @media (min-width: 768px) {
+        .timeline {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 40px 24px;
+        }
+      }
+      @media (min-width: 1024px) {
+        .timeline {
+          grid-template-columns: repeat(4, 1fr);
+          gap: 0;
+        }
+        .timeline::before {
+          content: "";
+          position: absolute;
+          top: 36px;
+          left: 12%;
+          right: 12%;
+          height: 1px;
+          background: linear-gradient(
+            90deg,
+            transparent,
+            var(--accent),
+            var(--accent),
+            transparent
+          );
+          opacity: 0.3;
+        }
+      }
+      .timeline-step {
+        position: relative;
+        padding: 0;
+        text-align: left;
+      }
+      @media (min-width: 1024px) {
+        .timeline-step {
+          padding: 0 16px;
+        }
+      }
+      .timeline-num {
+        font-family: var(--display);
+        font-size: 56px;
+        color: var(--accent);
+        line-height: 1;
+        margin-bottom: 4px;
+        font-style: italic;
+      }
+      @media (min-width: 640px) {
+        .timeline-num {
+          font-size: 64px;
+        }
+      }
+      .timeline-tag {
+        font-family: var(--mono);
+        font-size: 10.5px;
+        color: var(--text-subtle);
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        margin-bottom: 14px;
+      }
+      @media (min-width: 640px) {
+        .timeline-tag {
+          font-size: 11px;
+          margin-bottom: 16px;
+        }
+      }
+      .timeline-step h3 {
+        font-family: var(--sans);
+        font-size: 19px;
+        font-weight: 600;
+        margin-bottom: 10px;
+        letter-spacing: -0.01em;
+      }
+      @media (min-width: 640px) {
+        .timeline-step h3 {
+          font-size: 20px;
+        }
+      }
+      .timeline-step p {
+        color: var(--text-muted);
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      .automations-wrapper {
+        background: var(--bg-elevated);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 6px;
+        overflow: hidden;
+      }
+      @media (min-width: 768px) {
+        .automations-wrapper {
+          border-radius: 24px;
+          padding: 8px;
+        }
+      }
+      .tabs {
+        display: flex;
+        gap: 4px;
+        padding: 6px;
+        border-bottom: 1px solid var(--border);
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      @media (min-width: 640px) {
+        .tabs {
+          padding: 8px;
+        }
+      }
+      .tabs::-webkit-scrollbar {
+        display: none;
+      }
+      .tab-btn {
+        padding: 10px 14px;
+        border-radius: 100px;
+        background: transparent;
+        border: none;
+        color: var(--text-muted);
+        cursor: pointer;
+        font-family: var(--sans);
+        font-size: 12.5px;
+        font-weight: 500;
+        white-space: nowrap;
+        transition: all 0.2s;
+        flex-shrink: 0;
+      }
+      @media (min-width: 640px) {
+        .tab-btn {
+          padding: 12px 18px;
+          font-size: 13px;
+        }
+      }
+      .tab-btn:hover {
+        color: var(--text);
+      }
+      .tab-btn.active {
+        background: var(--accent-dim);
+        color: var(--accent);
+      }
+      .tab-content {
+        padding: 24px 20px;
+        display: none;
+      }
+      @media (min-width: 640px) {
+        .tab-content {
+          padding: 32px 28px;
+        }
+      }
+      @media (min-width: 1024px) {
+        .tab-content {
+          padding: 36px;
+        }
+      }
+      .tab-content.active {
+        display: block;
+        animation: fadeIn 0.4s ease;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .flow-diagram-wrapper {
+        margin: 0 -20px 28px;
+        padding: 0 20px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .flow-diagram-wrapper::-webkit-scrollbar {
+        display: none;
+      }
+      @media (min-width: 768px) {
+        .flow-diagram-wrapper {
+          margin: 0 0 32px;
+          padding: 0;
+          overflow-x: visible;
+        }
+      }
+      .flow-diagram {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        width: max-content;
+        padding-bottom: 8px;
+      }
+      @media (min-width: 768px) {
+        .flow-diagram {
+          width: auto;
+          flex-wrap: wrap;
+          gap: 12px;
+          padding-bottom: 0;
+        }
+      }
+      .flow-node {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12.5px;
+        font-weight: 500;
+        white-space: nowrap;
+        transition: all 0.3s;
+        flex-shrink: 0;
+      }
+      @media (min-width: 640px) {
+        .flow-node {
+          padding: 14px 18px;
+          font-size: 13px;
+          border-radius: 12px;
+          gap: 10px;
+        }
+      }
+      .flow-node.highlight {
+        border-color: var(--accent);
+        background: var(--accent-dim);
+        color: var(--accent);
+        box-shadow: 0 0 24px var(--accent-glow);
+      }
+      .flow-icon {
+        width: 22px;
+        height: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .flow-arrow {
+        color: var(--text-subtle);
+        font-family: var(--mono);
+        flex-shrink: 0;
+      }
+      .flow-description {
+        color: var(--text-muted);
+        font-size: 14.5px;
+        line-height: 1.6;
+        max-width: 720px;
+      }
+      @media (min-width: 640px) {
+        .flow-description {
+          font-size: 15px;
+        }
+      }
+      .flow-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-top: 24px;
+        padding-top: 24px;
+        border-top: 1px solid var(--border);
+      }
+      @media (min-width: 640px) {
+        .flow-stats {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 32px;
+          margin-top: 28px;
+          padding-top: 28px;
+        }
+      }
+      .flow-stat-num {
+        font-family: var(--display);
+        font-size: 28px;
+        color: var(--accent);
+        line-height: 1;
+        font-style: italic;
+      }
+      @media (min-width: 640px) {
+        .flow-stat-num {
+          font-size: 36px;
+        }
+      }
+      .flow-stat-label {
+        font-size: 11px;
+        color: var(--text-subtle);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin-top: 4px;
+        line-height: 1.3;
+      }
+      @media (min-width: 640px) {
+        .flow-stat-label {
+          font-size: 12px;
+        }
+      }
+
+      .industries-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      @media (min-width: 540px) {
+        .industries-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 14px;
+        }
+      }
+      @media (min-width: 1024px) {
+        .industries-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      .industry-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 22px 20px;
+        transition: all 0.3s;
+      }
+      @media (min-width: 640px) {
+        .industry-card {
+          border-radius: 16px;
+          padding: 26px 24px;
+        }
+      }
+      .industry-card:hover {
+        border-color: var(--border-hover);
+        background: var(--bg-card-hover);
+      }
+      .industry-icon {
+        font-family: var(--display);
+        font-size: 26px;
+        color: var(--accent);
+        font-style: italic;
+        margin-bottom: 12px;
+      }
+      @media (min-width: 640px) {
+        .industry-icon {
+          font-size: 28px;
+          margin-bottom: 14px;
+        }
+      }
+      .industry-card h4 {
+        font-size: 16.5px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        letter-spacing: -0.01em;
+      }
+      @media (min-width: 640px) {
+        .industry-card h4 {
+          font-size: 17px;
+        }
+      }
+      .industry-card p {
+        color: var(--text-muted);
+        font-size: 13px;
+        line-height: 1.55;
+      }
+      @media (min-width: 640px) {
+        .industry-card p {
+          font-size: 13.5px;
+        }
+      }
+
+      .roi-section {
+        background: linear-gradient(135deg, var(--bg-elevated), var(--bg-card));
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 32px 20px;
+        overflow: hidden;
+        position: relative;
+      }
+      @media (min-width: 640px) {
+        .roi-section {
+          padding: 40px 28px;
+          border-radius: 24px;
+        }
+      }
+      @media (min-width: 900px) {
+        .roi-section {
+          padding: 60px 40px;
+          border-radius: 28px;
+        }
+      }
+      .roi-section::before {
+        content: "";
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        background: var(--accent);
+        opacity: 0.08;
+        filter: blur(100px);
+        top: -100px;
+        right: -100px;
+        border-radius: 50%;
+      }
+
+      .roi-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 32px;
+        position: relative;
+        z-index: 1;
+      }
+      @media (min-width: 900px) {
+        .roi-grid {
+          grid-template-columns: 1fr 1.2fr;
+          gap: 60px;
+          align-items: center;
+        }
+      }
+
+      .roi-inputs {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      @media (min-width: 640px) {
+        .roi-inputs {
+          gap: 24px;
+        }
+      }
+      .roi-field label {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13.5px;
+        font-weight: 500;
+        margin-bottom: 10px;
+        color: var(--text);
+        gap: 12px;
+      }
+      @media (min-width: 640px) {
+        .roi-field label {
+          font-size: 14px;
+          margin-bottom: 12px;
+        }
+      }
+      .roi-field label span {
+        color: var(--accent);
+        font-family: var(--mono);
+      }
+
+      .roi-slider {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 100%;
+        height: 4px;
+        background: var(--bg-card);
+        border-radius: 100px;
+        outline: none;
+        border: 1px solid var(--border);
+      }
+      .roi-slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 22px;
+        height: 22px;
+        background: var(--accent);
+        border-radius: 50%;
+        cursor: pointer;
+        box-shadow: 0 0 16px var(--accent-glow);
+        transition: transform 0.15s;
+      }
+      .roi-slider::-webkit-slider-thumb:hover {
+        transform: scale(1.15);
+      }
+      .roi-slider::-moz-range-thumb {
+        width: 22px;
+        height: 22px;
+        background: var(--accent);
+        border-radius: 50%;
+        cursor: pointer;
+        border: none;
+        box-shadow: 0 0 16px var(--accent-glow);
+      }
+
+      .roi-results {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 24px;
+        position: relative;
+        overflow: hidden;
+      }
+      @media (min-width: 640px) {
+        .roi-results {
+          padding: 32px;
+          border-radius: 20px;
+        }
+      }
+      .roi-result-item {
+        margin-bottom: 20px;
+      }
+      @media (min-width: 640px) {
+        .roi-result-item {
+          margin-bottom: 24px;
+        }
+      }
+      .roi-result-item:last-child {
+        margin-bottom: 0;
+      }
+      .roi-result-label {
+        font-family: var(--mono);
+        font-size: 10.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        color: var(--text-subtle);
+        margin-bottom: 6px;
+      }
+      @media (min-width: 640px) {
+        .roi-result-label {
+          font-size: 11px;
+          margin-bottom: 8px;
+        }
+      }
+      .roi-result-value {
+        font-family: var(--display);
+        font-size: 42px;
+        line-height: 1;
+        color: var(--accent);
+        font-style: italic;
+        letter-spacing: -0.02em;
+      }
+      @media (min-width: 640px) {
+        .roi-result-value {
+          font-size: 56px;
+        }
+      }
+      .roi-result-value sup {
+        font-size: 20px;
+        color: var(--text-muted);
+        margin-right: 4px;
+        vertical-align: super;
+        font-style: normal;
+      }
+      @media (min-width: 640px) {
+        .roi-result-value sup {
+          font-size: 24px;
+        }
+      }
+      .roi-result-unit {
+        font-size: 16px;
+        color: var(--text-muted);
+        margin-left: 8px;
+        font-family: var(--sans);
+        font-style: normal;
+      }
+      @media (min-width: 640px) {
+        .roi-result-unit {
+          font-size: 18px;
+        }
+      }
+      .roi-cta {
+        margin-top: 24px;
+      }
+      .roi-cta .btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .compare-table {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+      }
+      @media (min-width: 640px) {
+        .compare-table {
+          border-radius: 20px;
+        }
+      }
+      .compare-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        align-items: stretch;
+        border-bottom: 1px solid var(--border);
+      }
+      @media (min-width: 640px) {
+        .compare-row {
+          grid-template-columns: 1.2fr 1fr 1fr;
+        }
+      }
+      @media (min-width: 1024px) {
+        .compare-row {
+          grid-template-columns: 1.4fr 1fr 1fr;
+        }
+      }
+      .compare-row:last-child {
+        border-bottom: none;
+      }
+      .compare-cell {
+        padding: 14px 10px;
+        font-size: 12px;
+        line-height: 1.35;
+        display: flex;
+        align-items: center;
+        word-break: break-word;
+        overflow-wrap: break-word;
+        hyphens: auto;
+      }
+      @media (min-width: 400px) {
+        .compare-cell {
+          padding: 14px 12px;
+          font-size: 12.5px;
+        }
+      }
+      @media (min-width: 640px) {
+        .compare-cell {
+          padding: 18px 18px;
+          font-size: 13.5px;
+          line-height: 1.4;
+        }
+      }
+      @media (min-width: 1024px) {
+        .compare-cell {
+          padding: 22px 24px;
+          font-size: 14px;
+        }
+      }
+      .compare-cell.head {
+        font-family: var(--mono);
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--text-subtle);
+      }
+      @media (min-width: 640px) {
+        .compare-cell.head {
+          font-size: 11px;
+          letter-spacing: 0.15em;
+        }
+      }
+      .compare-cell.head.us {
+        background: var(--accent-dim);
+        color: var(--accent);
+      }
+      .compare-cell.feature {
+        color: var(--text);
+        font-weight: 500;
+      }
+      .compare-cell.them {
+        color: var(--text-muted);
+      }
+      .compare-cell.us {
+        color: var(--accent);
+        font-weight: 600;
+        background: rgba(74, 222, 128, 0.04);
+      }
+
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      @media (min-width: 540px) {
+        .pricing-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 12px;
+        }
+      }
+      @media (min-width: 1024px) {
+        .pricing-grid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+      .price-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 20px;
+        transition: all 0.3s;
+      }
+      @media (min-width: 640px) {
+        .price-card {
+          border-radius: 16px;
+          padding: 24px;
+        }
+      }
+      .price-card:hover {
+        border-color: var(--border-hover);
+      }
+      .price-name {
+        font-size: 13.5px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        word-break: break-word;
+      }
+      @media (min-width: 640px) {
+        .price-name {
+          font-size: 14px;
+        }
+      }
+      .price-range {
+        font-family: var(--display);
+        font-size: 24px;
+        color: var(--accent);
+        font-style: italic;
+      }
+      @media (min-width: 640px) {
+        .price-range {
+          font-size: 26px;
+        }
+      }
+
+      .faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-width: 820px;
+        margin: 0 auto;
+      }
+      @media (min-width: 640px) {
+        .faq-list {
+          gap: 12px;
+        }
+      }
+      .faq-item {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+        transition: all 0.3s;
+      }
+      @media (min-width: 640px) {
+        .faq-item {
+          border-radius: 14px;
+        }
+      }
+      .faq-item:hover {
+        border-color: var(--border-hover);
+      }
+      .faq-question {
+        width: 100%;
+        padding: 18px 20px;
+        background: transparent;
+        border: none;
+        color: var(--text);
+        font-family: var(--sans);
+        font-size: 14.5px;
+        font-weight: 500;
+        text-align: left;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        line-height: 1.4;
+      }
+      @media (min-width: 640px) {
+        .faq-question {
+          padding: 22px 24px;
+          font-size: 16px;
+          gap: 16px;
+        }
+      }
+      .faq-toggle {
+        width: 28px;
+        height: 28px;
+        min-width: 28px;
+        border-radius: 50%;
+        background: var(--bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s;
+        color: var(--accent);
+        font-size: 16px;
+      }
+      @media (min-width: 640px) {
+        .faq-toggle {
+          width: 32px;
+          height: 32px;
+          min-width: 32px;
+        }
+      }
+      .faq-item.open .faq-toggle {
+        transform: rotate(45deg);
+        background: var(--accent);
+        color: var(--bg);
+      }
+      .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition:
+          max-height 0.4s ease,
+          padding 0.4s ease;
+        padding: 0 20px;
+      }
+      @media (min-width: 640px) {
+        .faq-answer {
+          padding: 0 24px;
+        }
+      }
+      .faq-item.open .faq-answer {
+        max-height: 400px;
+        padding: 0 20px 20px;
+      }
+      @media (min-width: 640px) {
+        .faq-item.open .faq-answer {
+          padding: 0 24px 22px;
+        }
+      }
+      .faq-answer p {
+        color: var(--text-muted);
+        font-size: 14.5px;
+        line-height: 1.6;
+      }
+      @media (min-width: 640px) {
+        .faq-answer p {
+          font-size: 15px;
+        }
+      }
+
+      .cta-final {
+        text-align: center;
+        padding: 60px 24px;
+        background: var(--bg-elevated);
+        border-radius: 24px;
+        margin: 60px 0;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--border);
+      }
+      @media (min-width: 640px) {
+        .cta-final {
+          padding: 80px 32px;
+          margin: 70px 0;
+        }
+      }
+      @media (min-width: 1024px) {
+        .cta-final {
+          padding: 100px 40px;
+          border-radius: 32px;
+          margin: 80px 0;
+        }
+      }
+      .cta-final::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            circle at 20% 80%,
+            var(--accent-dim),
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 80% 20%,
+            rgba(34, 197, 94, 0.08),
+            transparent 50%
+          );
+      }
+      .cta-final-inner {
+        position: relative;
+        z-index: 1;
+        max-width: 720px;
+        margin: 0 auto;
+      }
+      .cta-final h2 {
+        font-family: var(--display);
+        font-size: clamp(32px, 7vw, 72px);
+        line-height: 1.02;
+        letter-spacing: -0.02em;
+        margin: 14px 0 20px;
+        font-weight: 400;
+      }
+      @media (min-width: 640px) {
+        .cta-final h2 {
+          line-height: 1;
+          margin: 16px 0 24px;
+        }
+      }
+      .cta-final h2 em {
+        color: var(--accent);
+        font-style: italic;
+      }
+      .cta-final p {
+        font-size: 16px;
+        color: var(--text-muted);
+        margin-bottom: 28px;
+        line-height: 1.6;
+      }
+      @media (min-width: 640px) {
+        .cta-final p {
+          font-size: 18px;
+          margin-bottom: 36px;
+        }
+      }
+      .cta-final-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+      }
+      @media (min-width: 640px) {
+        .cta-final-buttons {
+          gap: 12px;
+        }
+      }
+      @media (max-width: 479px) {
+        .cta-final-buttons .btn {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+
+      .form-section {
+        padding: 40px 0 80px;
+      }
+      @media (min-width: 768px) {
+        .form-section {
+          padding: 60px 0 100px;
+        }
+      }
+      .form-wrapper {
+        max-width: 600px;
+        margin: 0 auto;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 28px 20px;
+      }
+      @media (min-width: 640px) {
+        .form-wrapper {
+          border-radius: 24px;
+          padding: 36px 28px;
+        }
+      }
+      @media (min-width: 1024px) {
+        .form-wrapper {
+          padding: 40px;
+        }
+      }
+      .form-group {
+        margin-bottom: 16px;
+      }
+      @media (min-width: 640px) {
+        .form-group {
+          margin-bottom: 18px;
+        }
+      }
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text);
+      }
+      .form-group input,
+      .form-group textarea,
+      .form-group select {
+        width: 100%;
+        padding: 13px 14px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        color: var(--text);
+        font-family: var(--sans);
+        font-size: 16px; /* 16px previene zoom en iOS */
+        transition: all 0.2s;
+      }
+      @media (min-width: 640px) {
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+          padding: 14px 16px;
+          font-size: 14px;
+        }
+      }
+      .form-group input:focus,
+      .form-group textarea:focus,
+      .form-group select:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px var(--accent-glow);
+      }
+      .form-group textarea {
+        resize: vertical;
+        min-height: 100px;
+      }
+      .form-success {
+        display: none;
+        text-align: center;
+        padding: 30px 20px;
+      }
+      @media (min-width: 640px) {
+        .form-success {
+          padding: 40px 20px;
+        }
+      }
+      .form-success.show {
+        display: block;
+      }
+      .form-success .check {
+        width: 56px;
+        height: 56px;
+        margin: 0 auto 20px;
+        background: var(--accent);
+        color: var(--bg);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        font-weight: 700;
+        animation: scaleIn 0.4s ease;
+      }
+      @keyframes scaleIn {
+        from {
+          transform: scale(0);
+        }
+        to {
+          transform: scale(1);
+        }
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 50px 0 28px;
+        background: var(--bg);
+      }
+      @media (min-width: 640px) {
+        footer {
+          padding: 60px 0 32px;
+        }
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 32px;
+        margin-bottom: 40px;
+      }
+      @media (min-width: 540px) {
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 36px;
+          margin-bottom: 44px;
+        }
+      }
+      @media (min-width: 1024px) {
+        .footer-grid {
+          grid-template-columns: 2fr 1fr 1fr 1fr;
+          gap: 40px;
+          margin-bottom: 48px;
+        }
+      }
+      .footer-brand p {
+        color: var(--text-muted);
+        font-size: 14px;
+        margin-top: 16px;
+        max-width: 320px;
+        line-height: 1.6;
+      }
+      .footer-col h5 {
+        font-family: var(--mono);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        color: var(--text-subtle);
+        margin-bottom: 16px;
+      }
+      .footer-col ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .footer-col a {
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 14px;
+        transition: color 0.2s;
+      }
+      .footer-col a:hover {
+        color: var(--accent);
+      }
+      .footer-bottom {
+        border-top: 1px solid var(--border);
+        padding-top: 22px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 12px;
+        color: var(--text-subtle);
+      }
+
+      .wa-float {
+        position: fixed;
+        bottom: 16px;
+        right: 16px;
+        z-index: 90;
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: #25d366;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow:
+          0 8px 24px rgba(37, 211, 102, 0.4),
+          0 0 0 0 rgba(37, 211, 102, 0.4);
+        color: white;
+        text-decoration: none;
+        animation: wa-pulse 2.5s ease-in-out infinite;
+        transition: transform 0.2s;
+      }
+      @media (min-width: 640px) {
+        .wa-float {
+          bottom: 24px;
+          right: 24px;
+          width: 56px;
+          height: 56px;
+        }
+      }
+      .wa-float svg {
+        width: 24px;
+        height: 24px;
+      }
+      @media (min-width: 640px) {
+        .wa-float svg {
+          width: 28px;
+          height: 28px;
+        }
+      }
+      .wa-float:hover {
+        transform: scale(1.1);
+      }
+      @keyframes wa-pulse {
+        0%,
+        100% {
+          box-shadow:
+            0 8px 24px rgba(37, 211, 102, 0.4),
+            0 0 0 0 rgba(37, 211, 102, 0.4);
+        }
+        50% {
+          box-shadow:
+            0 8px 24px rgba(37, 211, 102, 0.4),
+            0 0 0 16px rgba(37, 211, 102, 0);
+        }
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .reveal-delay-1 {
+        transition-delay: 0.1s;
+      }
+      .reveal-delay-2 {
+        transition-delay: 0.2s;
+      }
+      .reveal-delay-3 {
+        transition-delay: 0.3s;
+      }
+
+      .mobile-drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 85%;
+        max-width: 320px;
+        background: var(--bg-elevated);
+        border-left: 1px solid var(--border);
+        z-index: 200;
+        padding: 80px 28px 32px;
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+        overflow-y: auto;
+      }
+      @media (min-width: 640px) {
+        .mobile-drawer {
+          width: 80%;
+          padding: 80px 32px 32px;
+        }
+      }
+      .mobile-drawer.open {
+        transform: translateX(0);
+      }
+      .mobile-drawer ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .mobile-drawer a {
+        color: var(--text);
+        text-decoration: none;
+        font-size: 17px;
+        font-weight: 500;
+        display: block;
+        padding: 4px 0;
+      }
+      @media (min-width: 640px) {
+        .mobile-drawer a {
+          font-size: 18px;
+        }
+      }
+      .mobile-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 150;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s;
+      }
+      .mobile-overlay.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .drawer-close {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        background: none;
+        border: none;
+        color: var(--text);
+        cursor: pointer;
+        padding: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+        .blob,
+        .marquee-track,
+        .wa-float,
+        .dot-live {
+          animation: none !important;
+        }
+      }
+
+      @media (max-width: 767px) {
+        .btn {
+          min-height: 44px;
+        }
+        .nav-links a,
+        .footer-col a,
+        .mobile-drawer a {
+          min-height: 32px;
+          display: flex;
+          align-items: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="nav">
+      <div class="container nav-inner">
+        <a href="#" class="logo">
+          <span class="logo-mark">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path
+                d="M2 12L7 2L12 12L7 9L2 12Z"
+                stroke="#4ADE80"
+                stroke-width="1.5"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          Andes<span>IA</span>
+        </a>
+        <div class="nav-links">
+          <a href="#servicios">Servicios</a>
+          <a href="#automatizaciones">Automatizaciones</a>
+          <a href="#casos">Casos</a>
+          <a href="#precios">Precios</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <a href="#contacto" class="btn btn-primary nav-cta"
+          >Agenda una demo <span class="arrow">→</span></a
+        >
+        <button class="mobile-menu-toggle" id="menuToggle" aria-label="Menú">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-overlay" id="overlay"></div>
+    <aside class="mobile-drawer" id="drawer">
+      <button class="drawer-close" id="drawerClose" aria-label="Cerrar">
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+      <ul>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#automatizaciones">Automatizaciones</a></li>
+        <li><a href="#casos">Casos</a></li>
+        <li><a href="#precios">Precios</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li style="margin-top: 20px">
+          <a href="#contacto" class="btn btn-primary">Agendar demo →</a>
+        </li>
+      </ul>
+    </aside>
+
+    <section class="hero">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="grid-bg"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="eyebrow">IA + Automatización · Ecuador</div>
+          <h1>
+            Tu empresa no necesita
+            <span class="strike-word">más empleados</span>. Necesita
+            <span class="accent-word">mejores sistemas</span>.
+          </h1>
+          <p class="hero-sub">
+            Construimos automatizaciones con IA que prospectan, venden y operan
+            por ti — mientras tu equipo se enfoca en lo que importa.
+          </p>
+          <div class="hero-ctas">
+            <a href="#contacto" class="btn btn-primary btn-large"
+              >Agenda una demo gratuita <span class="arrow">→</span></a
+            >
+            <a href="#automatizaciones" class="btn btn-ghost btn-large"
+              >Ver cómo funciona</a
+            >
+          </div>
+          <div class="hero-trust">
+            <span class="dot-live"></span>
+            <span
+              >Sin compromiso · 20 minutos · Salimos con un plan claro para tu
+              negocio.</span
+            >
+          </div>
+        </div>
+
+        <div class="terminal reveal reveal-delay-2">
+          <div class="terminal-header">
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+            <span class="terminal-title">n8n · lead-capture-workflow.json</span>
+          </div>
+          <div class="terminal-body" id="terminalBody"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="marquee-section">
+      <div class="container">
+        <div class="marquee-label">Tecnologías</div>
+      </div>
+      <div class="marquee">
+        <div class="marquee-track">
+          <span class="marquee-item">n8n</span>
+          <span class="marquee-item">— OpenAI</span>
+          <span class="marquee-item">— Firecrawl</span>
+          <span class="marquee-item">— Claude</span>
+          <span class="marquee-item">— Supabase</span>
+          <span class="marquee-item">— WhatsApp API</span>
+          <span class="marquee-item">— Google Workspace</span>
+          <span class="marquee-item">— Meta Business</span>
+
+          <span class="marquee-item">n8n</span>
+          <span class="marquee-item">— OpenAI</span>
+          <span class="marquee-item">— Firecrawl</span>
+          <span class="marquee-item">— Claude</span>
+          <span class="marquee-item">— Supabase</span>
+          <span class="marquee-item">— WhatsApp API</span>
+          <span class="marquee-item">— Google Workspace</span>
+          <span class="marquee-item">— Meta Business</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">El problema</div>
+          <h2 class="section-title">
+            Si esto te suena familiar, estás dejando
+            <em>dinero sobre la mesa</em>.
+          </h2>
+        </div>
+
+        <div class="problems-grid">
+          <div class="problem-card reveal">
+            <div class="problem-icon">
+              <span class="problem-x">✕</span> Síntoma 01
+            </div>
+            <h3>Pierdes leads porque nadie responde rápido</h3>
+            <p>
+              Tus clientes escriben por WhatsApp, Instagram y formulario. Para
+              cuando contestas, ya cotizaron con tu competencia.
+            </p>
+            <div class="problem-fix">→ Lo automatizamos en 7 días.</div>
+          </div>
+
+          <div class="problem-card reveal reveal-delay-1">
+            <div class="problem-icon">
+              <span class="problem-x">✕</span> Síntoma 02
+            </div>
+            <h3>Tu equipo hace tareas que una IA haría en segundos</h3>
+            <p>
+              Cotizar, hacer seguimiento, mandar recordatorios, generar
+              reportes. Horas humanas en trabajo que no escala.
+            </p>
+            <div class="problem-fix">→ Liberamos hasta 30h/semana.</div>
+          </div>
+
+          <div class="problem-card reveal reveal-delay-2">
+            <div class="problem-icon">
+              <span class="problem-x">✕</span> Síntoma 03
+            </div>
+            <h3>Inviertes en publicidad sin saber qué funciona</h3>
+            <p>
+              Meta Ads gastando, pero sin claridad de qué anuncio trae clientes
+              reales y cuál solo quema presupuesto.
+            </p>
+            <div class="problem-fix">→ Auditamos y optimizamos.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="section"
+      id="servicios"
+      style="background: var(--bg-elevated)"
+    >
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">Servicios</div>
+          <h2 class="section-title">
+            Diseñados para <em>crecer</em>, no para impresionar.
+          </h2>
+          <p class="section-sub">
+            Cada solución es un sistema que se paga solo con resultados
+            medibles.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card reveal" data-service>
+            <div class="service-icon">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <rect x="2" y="3" width="20" height="14" rx="2" />
+                <line x1="8" y1="21" x2="16" y2="21" />
+                <line x1="12" y1="17" x2="12" y2="21" />
+              </svg>
+            </div>
+            <h3>Webs que convierten</h3>
+            <p>
+              Páginas modernas, rápidas y diseñadas para vender. Adaptables a
+              cualquier dispositivo.
+            </p>
+            <div class="service-price">
+              Desde $700 <span class="arrow-mini">↗</span>
+            </div>
+          </div>
+
+          <div class="service-card reveal reveal-delay-1" data-service>
+            <div class="service-icon">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </div>
+            <h3>Instagram → Web Pro</h3>
+            <p>
+              Convertimos tu perfil de Instagram en una web profesional en 5
+              días.
+            </p>
+            <div class="service-price">
+              Desde $150 <span class="arrow-mini">↗</span>
+            </div>
+          </div>
+
+          <div class="service-card reveal reveal-delay-2" data-service>
+            <div class="service-icon">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.35-4.35" />
+              </svg>
+            </div>
+            <h3>Auditoría Digital 360°</h3>
+            <p>
+              Diagnosticamos tu negocio digital y entregamos un plan de acción
+              priorizado.
+            </p>
+            <div class="service-price">
+              Desde $300 <span class="arrow-mini">↗</span>
+            </div>
+          </div>
+
+          <div class="service-card reveal reveal-delay-3" data-service>
+            <div class="service-icon">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+              </svg>
+            </div>
+            <h3>Auditoría Meta Ads</h3>
+            <p>
+              Encontramos exactamente dónde se está fugando tu presupuesto
+              publicitario.
+            </p>
+            <div class="service-price">
+              Desde $150 <span class="arrow-mini">↗</span>
+            </div>
+          </div>
+
+          <div class="service-card reveal" data-service>
+            <div class="service-icon">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <path
+                  d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+                />
+              </svg>
+            </div>
+            <h3>Auditoría SEO</h3>
+            <p>
+              Aparece en Google cuando tus clientes te buscan. Sin pagar por
+              cada clic.
+            </p>
+            <div class="service-price">
+              Desde $120 <span class="arrow-mini">↗</span>
+            </div>
+          </div>
+
+          <div class="service-card reveal reveal-delay-1" data-service>
+            <div class="service-icon">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <line x1="18" y1="20" x2="18" y2="10" />
+                <line x1="12" y1="20" x2="12" y2="4" />
+                <line x1="6" y1="20" x2="6" y2="14" />
+              </svg>
+            </div>
+            <h3>Dashboards de Facturación</h3>
+            <p>
+              Convierte tus Excel caóticos en paneles claros con datos
+              accionables.
+            </p>
+            <div class="service-price">
+              Desde $80 <span class="arrow-mini">↗</span>
+            </div>
+          </div>
+
+          <div class="service-card reveal reveal-delay-2" data-service>
+            <div class="service-icon">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <h3>Prospección con Firecrawl</h3>
+            <p>
+              Bases de datos limpias de tus clientes ideales, listas para
+              vender.
+            </p>
+            <div class="service-price">
+              Desde $250 <span class="arrow-mini">↗</span>
+            </div>
+          </div>
+
+          <div class="service-card reveal reveal-delay-3" data-service>
+            <div class="service-icon">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="12" cy="12" r="3" />
+                <path
+                  d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"
+                />
+              </svg>
+            </div>
+            <h3>Automatizaciones n8n + IA</h3>
+            <p>Flujos inteligentes que trabajan 24/7 sin contratar a nadie.</p>
+            <div class="service-price">
+              Desde $500 <span class="arrow-mini">↗</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">Proceso</div>
+          <h2 class="section-title">
+            De la conversación al sistema funcionando — en
+            <em>menos de 30 días</em>.
+          </h2>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-step reveal">
+            <div class="timeline-num">01</div>
+            <div class="timeline-tag">Día 1–3 · Diagnóstico</div>
+            <h3>Mapeamos tus procesos</h3>
+            <p>
+              Reunión inicial. Identificamos cuellos de botella y detectamos qué
+              se puede automatizar primero.
+            </p>
+          </div>
+          <div class="timeline-step reveal reveal-delay-1">
+            <div class="timeline-num">02</div>
+            <div class="timeline-tag">Día 4–7 · Propuesta</div>
+            <h3>Plan claro y fijo</h3>
+            <p>
+              Alcance, tiempos, precio fijo y resultados esperados. Sin
+              sorpresas, sin cobros ocultos.
+            </p>
+          </div>
+          <div class="timeline-step reveal reveal-delay-2">
+            <div class="timeline-num">03</div>
+            <div class="timeline-tag">Día 7–25 · Implementación</div>
+            <h3>Construimos contigo</h3>
+            <p>
+              Desarrollamos, integramos y conectamos. Avances semanales. Cero
+              cajas negras.
+            </p>
+          </div>
+          <div class="timeline-step reveal reveal-delay-3">
+            <div class="timeline-num">04</div>
+            <div class="timeline-tag">Día 25+ · Activación</div>
+            <h3>Entrega y soporte</h3>
+            <p>
+              Sistema funcionando, equipo capacitado, soporte continuo. Tú al
+              mando.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="section"
+      id="automatizaciones"
+      style="background: var(--bg-elevated)"
+    >
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">Lo que puedes tener funcionando ya</div>
+          <h2 class="section-title">
+            Automatizaciones que <em>trabajan por ti</em>, sin que tengas que
+            pensarlas.
+          </h2>
+          <p class="section-sub">
+            Todo corre en n8n + IA + tus herramientas actuales. Sin migraciones
+            traumáticas.
+          </p>
+        </div>
+
+        <div class="automations-wrapper reveal">
+          <div class="tabs" role="tablist">
+            <button class="tab-btn active" data-tab="leads">
+              → Captura de leads
+            </button>
+            <button class="tab-btn" data-tab="prospec">
+              → Prospección en frío
+            </button>
+            <button class="tab-btn" data-tab="cot">→ Cotizaciones IA</button>
+            <button class="tab-btn" data-tab="dash">
+              → Reportes automáticos
+            </button>
+          </div>
+
+          <div class="tab-content active" data-content="leads">
+            <div class="flow-diagram-wrapper">
+              <div class="flow-diagram">
+                <div class="flow-node">📝 Formulario web</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node highlight">🤖 IA califica</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node">💬 WhatsApp en 30s</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node">📊 CRM</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node">⏰ Recordatorios</div>
+              </div>
+            </div>
+            <p class="flow-description">
+              Cuando un cliente llena el formulario de tu web, la IA evalúa la
+              intención de compra, le responde por WhatsApp en menos de 30
+              segundos, lo registra en tu CRM y programa recordatorios
+              automáticos hasta que tu equipo cierre la venta.
+            </p>
+            <div class="flow-stats">
+              <div>
+                <div class="flow-stat-num">30s</div>
+                <div class="flow-stat-label">Tiempo de respuesta</div>
+              </div>
+              <div>
+                <div class="flow-stat-num">+47%</div>
+                <div class="flow-stat-label">Tasa de cierre típica</div>
+              </div>
+              <div>
+                <div class="flow-stat-num">24/7</div>
+                <div class="flow-stat-label">Operación continua</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-content" data-content="prospec">
+            <div class="flow-diagram-wrapper">
+              <div class="flow-diagram">
+                <div class="flow-node">🌐 Firecrawl extrae</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node highlight">🤖 IA personaliza</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node">📧 Envío secuencial</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node">📈 Tracking</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node">📊 Reporte semanal</div>
+              </div>
+            </div>
+            <p class="flow-description">
+              Definimos tu cliente ideal, extraemos cientos de empresas con
+              Firecrawl, la IA genera mensajes personalizados con contexto real
+              de cada negocio, y el sistema envía secuencias en frío con
+              seguimiento automático. Tú solo recibes a los que responden
+              interesados.
+            </p>
+            <div class="flow-stats">
+              <div>
+                <div class="flow-stat-num">500+</div>
+                <div class="flow-stat-label">Empresas / semana</div>
+              </div>
+              <div>
+                <div class="flow-stat-num">8–15%</div>
+                <div class="flow-stat-label">Tasa de respuesta</div>
+              </div>
+              <div>
+                <div class="flow-stat-num">0h</div>
+                <div class="flow-stat-label">Trabajo manual</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-content" data-content="cot">
+            <div class="flow-diagram-wrapper">
+              <div class="flow-diagram">
+                <div class="flow-node">💬 Cliente pide</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node highlight">🤖 IA cotiza</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node">📄 PDF auto</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node">📧 Envío mail/WA</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node">⏰ Follow-up</div>
+              </div>
+            </div>
+            <p class="flow-description">
+              Tu cliente pide una cotización por WhatsApp, Instagram o web. La
+              IA entiende el pedido, calcula el precio según tus reglas de
+              negocio, genera un PDF con tu branding, lo envía y programa
+              seguimiento si el cliente no responde en 48 horas.
+            </p>
+            <div class="flow-stats">
+              <div>
+                <div class="flow-stat-num">2 min</div>
+                <div class="flow-stat-label">Cotización entregada</div>
+              </div>
+              <div>
+                <div class="flow-stat-num">100%</div>
+                <div class="flow-stat-label">Consistencia de precio</div>
+              </div>
+              <div>
+                <div class="flow-stat-num">3x</div>
+                <div class="flow-stat-label">Más cotizaciones/día</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-content" data-content="dash">
+            <div class="flow-diagram-wrapper">
+              <div class="flow-diagram">
+                <div class="flow-node">💰 Facturación</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node highlight">🔄 Sincroniza</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node">📊 Dashboard live</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node">🔔 Alertas IA</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node">📩 Reporte semanal</div>
+              </div>
+            </div>
+            <p class="flow-description">
+              Conectamos tu sistema de facturación, Excel o ERP. Los datos se
+              sincronizan en tiempo real a un dashboard visual. La IA detecta
+              tendencias anómalas (caídas de ventas, productos lentos, picos de
+              demanda) y te avisa por correo o WhatsApp antes de que sea un
+              problema.
+            </p>
+            <div class="flow-stats">
+              <div>
+                <div class="flow-stat-num">Real</div>
+                <div class="flow-stat-label">Tiempo de datos</div>
+              </div>
+              <div>
+                <div class="flow-stat-num">100%</div>
+                <div class="flow-stat-label">Visibilidad de negocio</div>
+              </div>
+              <div>
+                <div class="flow-stat-num">−12h</div>
+                <div class="flow-stat-label">Reportes manuales/sem</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="casos">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">Casos de uso</div>
+          <h2 class="section-title">
+            Construido para <em>negocios reales</em> en Ecuador.
+          </h2>
+        </div>
+
+        <div class="industries-grid">
+          <div class="industry-card reveal">
+            <div class="industry-icon">↗ 01</div>
+            <h4>Restaurantes y delivery</h4>
+            <p>
+              Reservas, menús digitales, pedidos por WhatsApp con IA y
+              recordatorios para mesas confirmadas.
+            </p>
+          </div>
+          <div class="industry-card reveal reveal-delay-1">
+            <div class="industry-icon">↗ 02</div>
+            <h4>Inmobiliarias</h4>
+            <p>
+              Captura de leads desde portales, recorridos virtuales y
+              seguimiento automático con scoring de interés.
+            </p>
+          </div>
+          <div class="industry-card reveal reveal-delay-2">
+            <div class="industry-icon">↗ 03</div>
+            <h4>Clínicas y consultorios</h4>
+            <p>
+              Agendamiento por WhatsApp, recordatorios automáticos, historial
+              digital y reportería de ocupación.
+            </p>
+          </div>
+          <div class="industry-card reveal">
+            <div class="industry-icon">↗ 04</div>
+            <h4>Tiendas online</h4>
+            <p>
+              Catálogo, carrito, remarketing automatizado y recuperación de
+              carritos abandonados por WhatsApp.
+            </p>
+          </div>
+          <div class="industry-card reveal reveal-delay-1">
+            <div class="industry-icon">↗ 05</div>
+            <h4>Servicios profesionales</h4>
+            <p>
+              Cotizador con IA, propuestas automáticas, facturación electrónica
+              y seguimiento post-venta.
+            </p>
+          </div>
+          <div class="industry-card reveal reveal-delay-2">
+            <div class="industry-icon">↗ 06</div>
+            <h4>Distribuidoras</h4>
+            <p>
+              Pedidos por WhatsApp, control de inventario, rutas de entrega y
+              dashboards de vendedores.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background: var(--bg-elevated)">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">Calculadora</div>
+          <h2 class="section-title">
+            Calcula cuánto tiempo y dinero está <em>perdiendo</em> tu negocio.
+          </h2>
+          <p class="section-sub">
+            Movimiento honesto de sliders. Estimaciones basadas en datos reales
+            de PYMEs ecuatorianas.
+          </p>
+        </div>
+
+        <div class="roi-section reveal">
+          <div class="roi-grid">
+            <div class="roi-inputs">
+              <div class="roi-field">
+                <label
+                  >Leads que recibes al mes
+                  <span id="leadsVal">100</span></label
+                >
+                <input
+                  type="range"
+                  min="10"
+                  max="1000"
+                  value="100"
+                  step="10"
+                  class="roi-slider"
+                  id="leads"
+                />
+              </div>
+              <div class="roi-field">
+                <label
+                  >Tiempo promedio de respuesta
+                  <span id="respVal">2h</span></label
+                >
+                <input
+                  type="range"
+                  min="0"
+                  max="48"
+                  value="2"
+                  step="1"
+                  class="roi-slider"
+                  id="resp"
+                />
+              </div>
+              <div class="roi-field">
+                <label
+                  >Horas/semana en tareas repetitivas
+                  <span id="taskVal">15h</span></label
+                >
+                <input
+                  type="range"
+                  min="0"
+                  max="60"
+                  value="15"
+                  step="1"
+                  class="roi-slider"
+                  id="task"
+                />
+              </div>
+              <div class="roi-field">
+                <label
+                  >Costo hora de tu equipo <span id="costVal">$10</span></label
+                >
+                <input
+                  type="range"
+                  min="3"
+                  max="50"
+                  value="10"
+                  step="1"
+                  class="roi-slider"
+                  id="cost"
+                />
+              </div>
+            </div>
+
+            <div class="roi-results">
+              <div class="roi-result-item">
+                <div class="roi-result-label">Horas recuperables / mes</div>
+                <div class="roi-result-value" id="resHours">
+                  60<span class="roi-result-unit">h</span>
+                </div>
+              </div>
+              <div class="roi-result-item">
+                <div class="roi-result-label">Ahorro estimado / mes</div>
+                <div class="roi-result-value" id="resSavings">
+                  <sup>$</sup>600
+                </div>
+              </div>
+              <div class="roi-result-item">
+                <div class="roi-result-label">
+                  Leads adicionales potenciales / mes
+                </div>
+                <div class="roi-result-value" id="resLeads">+47</div>
+              </div>
+              <div class="roi-cta">
+                <a href="#contacto" class="btn btn-primary"
+                  >Recibe el reporte completo →</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">Diferencia clave</div>
+          <h2 class="section-title">
+            Por qué Andes IA <em>no es</em> una agencia tradicional.
+          </h2>
+        </div>
+
+        <div class="compare-table reveal">
+          <div class="compare-row">
+            <div class="compare-cell head"></div>
+            <div class="compare-cell head">Agencia tradicional</div>
+            <div class="compare-cell head us">Andes IA</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-cell feature">Tiempo de entrega</div>
+            <div class="compare-cell them">2–4 meses</div>
+            <div class="compare-cell us">2–4 semanas</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-cell feature">Equipo</div>
+            <div class="compare-cell them">Diseñador + community</div>
+            <div class="compare-cell us">IA + automatización + estrategia</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-cell feature">Reportería</div>
+            <div class="compare-cell them">Manual, mensual</div>
+            <div class="compare-cell us">Dashboards en tiempo real</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-cell feature">Procesos</div>
+            <div class="compare-cell them">Manuales y repetitivos</div>
+            <div class="compare-cell us">100% automatizados</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-cell feature">Precio</div>
+            <div class="compare-cell them">Mensualidades altas fijas</div>
+            <div class="compare-cell us">Proyecto + soporte opcional</div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-cell feature">Soporte</div>
+            <div class="compare-cell them">Tickets que tardan días</div>
+            <div class="compare-cell us">Acompañamiento directo</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="section"
+      id="precios"
+      style="background: var(--bg-elevated)"
+    >
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">Inversión</div>
+          <h2 class="section-title">
+            Precios <em>transparentes</em>. Resultados medibles.
+          </h2>
+          <p class="section-sub">
+            Los precios finales dependen del alcance. Después de la llamada te
+            enviamos una propuesta con precio fijo, sin sorpresas.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card reveal">
+            <div class="price-name">web-scrolling</div>
+            <div class="price-range">$700 – $1.500</div>
+          </div>
+          <div class="price-card reveal reveal-delay-1">
+            <div class="price-name">auditoría-negocio-digital</div>
+            <div class="price-range">$300 – $1.500</div>
+          </div>
+          <div class="price-card reveal reveal-delay-2">
+            <div class="price-name">instagram-a-web</div>
+            <div class="price-range">$150 – $700</div>
+          </div>
+          <div class="price-card reveal reveal-delay-3">
+            <div class="price-name">dashboard-facturas</div>
+            <div class="price-range">$80 – $300</div>
+          </div>
+          <div class="price-card reveal">
+            <div class="price-name">auditoría-meta-ads</div>
+            <div class="price-range">$150 – $500</div>
+          </div>
+          <div class="price-card reveal reveal-delay-1">
+            <div class="price-name">prospección-firecrawl</div>
+            <div class="price-range">$250 – $700</div>
+          </div>
+          <div class="price-card reveal reveal-delay-2">
+            <div class="price-name">auditoría-seo</div>
+            <div class="price-range">$120 – $450</div>
+          </div>
+          <div class="price-card reveal reveal-delay-3">
+            <div class="price-name">automatizaciones-n8n</div>
+            <div class="price-range">$500 – $5.000+</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">Preguntas frecuentes</div>
+          <h2 class="section-title">
+            Lo que nos preguntan <em>todos los días</em>.
+          </h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item reveal">
+            <button class="faq-question">
+              ¿Tengo que cambiar las herramientas que ya uso?
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                No. Nos integramos con lo que tienes: WhatsApp, Excel,
+                Instagram, tu CRM, lo que sea. No te obligamos a migrar a
+                sistemas nuevos a menos que te beneficie.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-question">
+              ¿Cuánto demora ver resultados? <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Las primeras automatizaciones quedan operativas en 7–14 días.
+                Resultados medibles entre la semana 2 y 4 después del go-live.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-question">
+              ¿Esto funciona para mi tipo de negocio?
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Si tu negocio recibe mensajes, hace cotizaciones, gestiona
+                clientes o reportes — sí. Agenda una llamada de 20 minutos y te
+                lo confirmamos sin compromiso.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-question">
+              ¿Y si no tengo equipo técnico? <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                No lo necesitas. Te entregamos todo funcionando, documentado y
+                capacitamos a quien tú decidas. Nada de cajas negras.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-question">
+              ¿Trabajan fuera de Ecuador? <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Sí. También atendemos clientes en Colombia, Perú, México y
+                empresas latinas en EE.UU. Cobramos en USD y nos adaptamos a tu
+                zona horaria.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-question">
+              ¿Qué pasa si la automatización falla?
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Tenemos monitoreo 24/7 y planes de soporte. Si algo se rompe, lo
+                arreglamos antes de que lo notes. Los planes de soporte mensual
+                incluyen mantenimiento, ajustes y mejoras.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-question">
+              ¿Pueden firmar NDA? <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Sí, sin problema. Tus datos, procesos y estrategia son
+                confidenciales. Firmamos NDA antes de cualquier intercambio
+                sensible.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="container">
+        <div class="cta-final reveal">
+          <div class="cta-final-inner">
+            <div
+              class="eyebrow"
+              style="justify-content: center; display: inline-flex"
+            >
+              Último paso
+            </div>
+            <h2>Tu competencia ya está automatizando.<br /><em>¿Tú?</em></h2>
+            <p>
+              Agenda 20 minutos. Salimos con un plan claro de automatización
+              para tu negocio — sin compromiso.
+            </p>
+            <div class="cta-final-buttons">
+              <a
+                href="https://wa.me/593995196847?text=Hola%20Andes%20IA,%20quiero%20agendar%20una%20demo"
+                target="_blank"
+                class="btn btn-primary btn-large"
+                >💬 Agendar demo por WhatsApp</a
+              >
+              <a class="btn btn-ghost btn-large">✉️ andes.ec.ia@gmail.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="#" class="logo">
+              <span class="logo-mark">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <path
+                    d="M2 12L7 2L12 12L7 9L2 12Z"
+                    stroke="#4ADE80"
+                    stroke-width="1.5"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+              Andes<span>IA</span>
+            </a>
+            <p>
+              Automatiza. Optimiza. Crece. — IA y automatización para empresas
+              que quieren operar al nivel de las mejores.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h5>Servicios</h5>
+            <ul>
+              <li><a href="#servicios">Webs profesionales</a></li>
+              <li><a href="#servicios">Automatizaciones n8n</a></li>
+              <li><a href="#servicios">Auditorías digitales</a></li>
+              <li><a href="#servicios">Prospección Firecrawl</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Empresa</h5>
+            <ul>
+              <li><a href="#casos">Casos de uso</a></li>
+              <li><a href="#precios">Precios</a></li>
+              <li><a href="#faq">FAQ</a></li>
+              <li><a href="#contacto">Contacto</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Contacto</h5>
+            <ul>
+              <li>
+                <a href="mailto:andes.ec.ia@gmail.com">andes.ec.ia@gmail.com</a>
+              </li>
+              <li><a href="https://wa.me/593995196847">WhatsApp</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Andes IA · Ecuador 🇪🇨</span>
+          <span>Automatización ☕</span>
+        </div>
+      </div>
+    </footer>
+
+    <a
+      href="https://wa.me/593995196847?text=Hola%20Andes%20IA"
+      target="_blank"
+      class="wa-float"
+      aria-label="WhatsApp"
+    >
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"
+        />
+      </svg>
+    </a>
+
+    <script>
+      const terminalLines = [
+        {
+          text: "<span class='prompt'>$</span> n8n start workflow",
+          delay: 400,
+        },
+        {
+          text: "<span class='comment'>// Esperando trigger...</span>",
+          delay: 600,
+        },
+        { text: "", delay: 200 },
+        {
+          text: "<span class='ok'>✓</span> <span class='key'>POST</span> /webhook/lead-form",
+          delay: 700,
+        },
+        {
+          text: "  <span class='comment'>name: <span class='string'>\"Andrés Cevallos\"</span></span>",
+          delay: 300,
+        },
+        {
+          text: "  <span class='comment'>email: <span class='string'>\"andres@empresa.ec\"</span></span>",
+          delay: 300,
+        },
+        { text: "", delay: 200 },
+        {
+          text: "<span class='ok'>→</span> Calificando lead con <span class='key'>OpenAI</span>...",
+          delay: 800,
+        },
+        {
+          text: "<span class='ok'>✓</span> Score: <span class='string'>87/100</span> · <span class='ok'>HOT</span>",
+          delay: 400,
+        },
+        { text: "", delay: 200 },
+        { text: "<span class='ok'>→</span> Enviando WhatsApp...", delay: 600 },
+        {
+          text: "<span class='ok'>✓</span> Mensaje entregado en <span class='string'>28s</span>",
+          delay: 400,
+        },
+        { text: "", delay: 200 },
+        { text: "<span class='ok'>→</span> Guardando en CRM...", delay: 500 },
+        {
+          text: "<span class='ok'>✓</span> Lead registrado · ID: <span class='string'>#A-2087</span>",
+          delay: 300,
+        },
+        { text: "", delay: 200 },
+        {
+          text: "<span class='ok'>→</span> Programando follow-up D+2",
+          delay: 500,
+        },
+        {
+          text: "<span class='ok'>✓</span> Workflow completado <span class='comment'>// 1.2s</span>",
+          delay: 400,
+        },
+      ];
+
+      const terminalBody = document.getElementById("terminalBody");
+      let lineIdx = 0;
+
+      function renderTerminal() {
+        if (lineIdx >= terminalLines.length) {
+          // Reset después de pausa
+          setTimeout(() => {
+            terminalBody.innerHTML = "";
+            lineIdx = 0;
+            renderTerminal();
+          }, 3000);
+          return;
+        }
+        const line = terminalLines[lineIdx];
+        const lineEl = document.createElement("span");
+        lineEl.className = "terminal-line";
+        lineEl.innerHTML = line.text || "&nbsp;";
+        terminalBody.appendChild(lineEl);
+        lineIdx++;
+        setTimeout(renderTerminal, line.delay);
+      }
+
+      // Cursor parpadeante final
+      function addCursor() {
+        const cursor = document.createElement("span");
+        cursor.className = "cursor-blink";
+        terminalBody.appendChild(cursor);
+      }
+
+      // Iniciar cuando esté visible
+      const terminalObs = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting && lineIdx === 0) {
+            renderTerminal();
+            terminalObs.unobserve(e.target);
+          }
+        });
+      });
+      terminalObs.observe(terminalBody);
+
+      const revealObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              revealObs.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -60px 0px" },
+      );
+
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => revealObs.observe(el));
+
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const tabContents = document.querySelectorAll(".tab-content");
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.tab;
+          tabBtns.forEach((b) => b.classList.remove("active"));
+          tabContents.forEach((c) => c.classList.remove("active"));
+          btn.classList.add("active");
+          document
+            .querySelector(`[data-content="${target}"]`)
+            .classList.add("active");
+        });
+      });
+
+      document.querySelectorAll(".faq-item").forEach((item) => {
+        const q = item.querySelector(".faq-question");
+        q.addEventListener("click", () => {
+          const isOpen = item.classList.contains("open");
+          document
+            .querySelectorAll(".faq-item")
+            .forEach((i) => i.classList.remove("open"));
+          if (!isOpen) item.classList.add("open");
+        });
+      });
+
+      const leads = document.getElementById("leads");
+      const resp = document.getElementById("resp");
+      const task = document.getElementById("task");
+      const cost = document.getElementById("cost");
+
+      const leadsVal = document.getElementById("leadsVal");
+      const respVal = document.getElementById("respVal");
+      const taskVal = document.getElementById("taskVal");
+      const costVal = document.getElementById("costVal");
+
+      const resHours = document.getElementById("resHours");
+      const resSavings = document.getElementById("resSavings");
+      const resLeads = document.getElementById("resLeads");
+
+      function calcRoi() {
+        const l = +leads.value;
+        const r = +resp.value;
+        const t = +task.value;
+        const c = +cost.value;
+
+        leadsVal.textContent = l;
+        respVal.textContent = r + "h";
+        taskVal.textContent = t + "h";
+        costVal.textContent = "$" + c;
+
+        // Cálculos honestos:
+        // Horas: tareas/sem * 4 = horas/mes recuperables (80% automatizable)
+        const monthlyHours = Math.round(t * 4 * 0.8);
+        // Ahorro: horas * costo hora
+        const savings = monthlyHours * c;
+        // Leads extra: % conversión sube ~25-35% si respondes en <1 min vs >1h
+        const extraLeads = Math.round(l * Math.min(0.35, 0.05 + r * 0.012));
+
+        resHours.innerHTML =
+          monthlyHours + '<span class="roi-result-unit">h</span>';
+        resSavings.innerHTML = "<sup>$</sup>" + savings.toLocaleString("es-EC");
+        resLeads.textContent = "+" + extraLeads;
+      }
+
+      [leads, resp, task, cost].forEach((el) =>
+        el.addEventListener("input", calcRoi),
+      );
+      calcRoi();
+
+      document.querySelectorAll("[data-service]").forEach((card) => {
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = ((e.clientX - rect.left) / rect.width) * 100;
+          const y = ((e.clientY - rect.top) / rect.height) * 100;
+          card.style.setProperty("--mx", x + "%");
+          card.style.setProperty("--my", y + "%");
+        });
+      });
+
+      const menuToggle = document.getElementById("menuToggle");
+      const drawer = document.getElementById("drawer");
+      const overlay = document.getElementById("overlay");
+      const drawerClose = document.getElementById("drawerClose");
+
+      function openMenu() {
+        drawer.classList.add("open");
+        overlay.classList.add("open");
+      }
+      function closeMenu() {
+        drawer.classList.remove("open");
+        overlay.classList.remove("open");
+      }
+      menuToggle.addEventListener("click", openMenu);
+      drawerClose.addEventListener("click", closeMenu);
+      overlay.addEventListener("click", closeMenu);
+      drawer
+        .querySelectorAll("a")
+        .forEach((a) => a.addEventListener("click", closeMenu));
+
+      let lastScroll = 0;
+      const nav = document.querySelector(".nav");
+      window.addEventListener("scroll", () => {
+        const scroll = window.scrollY;
+        if (scroll > 50) {
+          nav.style.boxShadow = "0 4px 30px rgba(0,0,0,0.3)";
+        } else {
+          nav.style.boxShadow = "none";
+        }
+        lastScroll = scroll;
+      });
+    </script>
+  </body>
+</html>
